@@ -4,24 +4,4 @@ url: "https://argon111.github.io"
 baseurl: "/-wayfinder-publications"
 markdown: kramdown
 permalink: pretty
-collections:
-  articles_en:
-    output: true
-    permalink: /en/articles/:name/
-  articles_ja:
-    output: true
-    permalink: /ja/articles/:name/
-defaults:
-  - scope:
-      path: ""
-      type: articles_en
-    values:
-      layout: article
-      lang: en
-  - scope:
-      path: ""
-      type: articles_ja
-    values:
-      layout: article
-      lang: ja
 exclude: [README.md, PUBLISHING.md, templates, .github, Gemfile, Gemfile.lock]
