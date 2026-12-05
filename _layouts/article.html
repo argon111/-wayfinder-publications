@@ -1,0 +1,4 @@
+---
+layout: default
+---
+<article class="article-page"><header class="article-header"><p class="eyebrow">WAYFINDER / {% if page.lang == 'ja' %}日本語版{% else %}ENGLISH EDITION{% endif %}</p><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}<p class="article-meta">{{ page.date | date: "%Y-%m-%d" }}</p>{% if page.translation_url %}<p class="translation-link"><a href="{{ page.translation_url | relative_url }}">{% if page.lang == 'ja' %}English edition ↗{% else %}日本語版 ↗{% endif %}</a></p>{% endif %}</header><div class="article-content">{{ content }}</div><div class="article-end"><a href="{% if page.lang == 'ja' %}{{ '/ja/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">{% if page.lang == 'ja' %}← 記事一覧へ戻る{% else %}← Back to publications{% endif %}</a></div></article>
