@@ -1,0 +1,17 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% assign public_pages = site.pages | where_exp: "p", "p.lang != nil" %}
+{% for p in public_pages %}
+<url>
+  <loc>{{ p.url | absolute_url | escape }}</loc>
+  {% if p.date %}<lastmod>{{ p.date | date_to_xmlschema }}</lastmod>{% endif %}
+  {% if p.translation_url %}
+  <xhtml:link rel="alternate" hreflang="{{ p.lang }}" href="{{ p.url | absolute_url | escape }}" />
+  <xhtml:link rel="alternate" hreflang="{% if p.lang == 'en' %}ja{% else %}en{% endif %}" href="{{ p.translation_url | absolute_url | escape }}" />
+  {% endif %}
+</url>
+{% endfor %}
+</urlset>
